@@ -1,0 +1,188 @@
+# AI Workforce Digital Twin Configuration
+# Version: 2.0.0
+
+app:
+  name: "AI Workforce Digital Twin"
+  version: "2.0.0"
+  environment: "development"  # development, staging, production
+  debug: true
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+    - "http://localhost:8501"
+  rate_limit:
+    enabled: true
+    requests_per_minute: 100
+
+dashboard:
+  port: 8501
+  theme: "dark"
+  refresh_interval: 5  # seconds
+
+simulation:
+  default:
+    company_name: "TechCorp AI"
+    initial_agents: 100
+    simulation_speed: 1.0
+    budget_constraint: 1000000
+    max_simulation_days: 1095
+    
+  agent:
+    base_attrition_probability: 0.15
+    performance_variance: 0.2
+    engagement_decay_rate: 0.01
+    min_salary: 30000
+    max_salary: 300000
+    
+  personality:
+    # OCEAN personality trait distributions (mean, std_dev)
+    openness: [0.6, 0.2]
+    conscientiousness: [0.7, 0.15]
+    extraversion: [0.5, 0.2]
+    agreeableness: [0.6, 0.18]
+    neuroticism: [0.4, 0.2]
+
+  environment:
+    market_volatility: 0.1
+    company_stability_base: 0.8
+    policy_effect_delay: 30  # days
+
+reinforcement_learning:
+  training:
+    episodes: 1000
+    learning_rate: 0.0003
+    hidden_layer_size: 128
+    batch_size: 32
+    gamma: 0.99  # discount factor
+    
+  constraints:
+    budget_weight: 1.0
+    attrition_weight: 2.0
+    productivity_weight: 1.5
+    diversity_weight: 0.8
+    
+  optimization:
+    target_attrition_rate: 0.1
+    target_productivity: 0.85
+    max_policy_cost: 100000
+
+causal_inference:
+  double_ml:
+    n_estimators: 100
+    test_size: 0.2
+    random_state: 42
+    
+  confidence_threshold: 0.7
+  min_samples: 50
+
+network_analysis:
+  social_connection_threshold: 0.3
+  knowledge_overlap_threshold: 0.7
+  community_detection:
+    algorithm: "louvain"  # louvain, girvan_newman, label_propagation
+    resolution: 1.0
+    
+  risk_assessment:
+    critical_knowledge_threshold: 0.7
+    high_influence_threshold: 0.8
+    replacement_difficulty_weight: 0.6
+
+data_connectors:
+  bls:
+    enabled: true
+    api_key: "${BLS_API_KEY}"  # Set as environment variable
+    cache_ttl: 3600
+    rate_limit: 500
+    priority: 9
+    
+  linkedin:
+    enabled: false  # Requires enterprise API access
+    client_id: "${LINKEDIN_CLIENT_ID}"
+    client_secret: "${LINKEDIN_CLIENT_SECRET}"
+    cache_ttl: 7200
+    rate_limit: 100
+    priority: 8
+    
+  glassdoor:
+    enabled: false  # Requires partner program access
+    partner_id: "${GLASSDOOR_PARTNER_ID}"
+    api_key: "${GLASSDOOR_API_KEY}"
+    cache_ttl: 5400
+    rate_limit: 200
+    priority: 7
+    
+  fallback_mode: true  # Use synthetic data if APIs unavailable
+
+database:
+  # For future persistence
+  enabled: false
+  url: "sqlite:///workforce_simulations.db"
+  echo: false
+
+logging:
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/workforce_simulator.log"
+  max_file_size: 10485760  # 10MB
+  backup_count: 5
+
+monitoring:
+  metrics:
+    enabled: true
+    port: 9090
+  health_checks:
+    enabled: true
+    interval: 30
+
+security:
+  api_key_required: false
+  allowed_ips:
+    - "127.0.0.1"
+    - "localhost"
+
+# Scenario templates
+scenario_templates:
+  economic_downturn:
+    name: "Economic Downturn"
+    description: "Simulate impact of economic recession"
+    parameters:
+      market_condition: "recession"
+      budget_cut: 0.2
+      hiring_freeze: true
+      
+  rapid_growth:
+    name: "Rapid Growth"
+    description: "Simulate company scaling and hiring surge"
+    parameters:
+      market_condition: "booming"
+      hiring_rate: 0.1
+      promotion_frequency: 180
+      
+  merger_acquisition:
+    name: "Merger & Acquisition"
+    description: "Simulate organizational merger impacts"
+    parameters:
+      merge_companies: true
+      culture_clash_probability: 0.3
+      duplicate_role_attrition: 0.15
+
+# Advanced features
+features:
+  real_time_websockets: true
+  causal_impact_analysis: true
+  network_intelligence: true
+  ai_recommendations: true
+  scenario_comparison: true
+  export_reports: true
+
+# Performance optimization
+performance:
+  max_concurrent_simulations: 3
+  agent_batch_processing: true
+  cache_simulation_states: true
+  parallel_network_analysis: true

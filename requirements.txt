@@ -1,0 +1,61 @@
+# Core Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Dashboard
+streamlit==1.28.0
+plotly==5.17.0
+
+# Data Science & ML
+numpy==1.24.3
+pandas==2.1.3
+scikit-learn==1.3.2
+scipy==1.11.3
+
+# Machine Learning
+torch==2.1.0
+# For CPU: pip install torch --index-url https://download.pytorch.org/whl/cpu
+# For GPU: pip install torch --index-url https://download.pytorch.org/whl/cu118
+
+# Reinforcement Learning
+gym==0.26.2
+stable-baselines3==2.0.0
+
+# Network Analysis
+networkx==3.2.1
+
+# Causal Inference
+causalml==0.4.0
+dowhy==0.11.1
+
+# Data Connectors
+requests==2.31.0
+aiohttp==3.9.1
+websockets==12.0
+yfinance==0.2.18  # Alternative market data
+
+# Caching & Performance
+cachetools==5.3.1
+joblib==1.3.2
+
+# Configuration
+pyyaml==6.0.1
+python-dotenv==1.0.0
+
+# Development & Testing
+pytest==7.4.2
+pytest-asyncio==0.21.1
+black==23.9.1
+flake8==6.1.0
+mypy==1.6.1
+
+# Documentation
+mkdocs==1.5.3
+mkdocs-material==9.5.3
+
+# Optional: Advanced Features
+# prometheus-client==0.17.1  # For metrics
+# sqlalchemy==2.0.23  # For database persistence
+# alembic==1.12.1  # For database migrations
