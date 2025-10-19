@@ -73,7 +73,7 @@ AI Workforce Digital Twin/
 
 1. **Clone the repository**
     
-   git clone https://github.com/your-org/ai-workforce-digital-twin.git
+   git clone https://github.com/anisabidd88-pro/ai-workforce-digital-twin.git
    cd ai-workforce-digital-twin
 Create virtual environment
 
@@ -291,5 +291,6 @@ Built with FastAPI and Streamlit
 ML components powered by PyTorch and scikit-learn
 
 Network analysis with NetworkX
+
 
 Icons by Twemoji
